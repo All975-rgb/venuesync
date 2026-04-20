@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VenueSync — Spatial Intelligence & Real-Time Coordination</title>
+  <meta name="description" content="VenueSync: Edge-powered spatial intelligence platform for real-time crowd coordination, predictive analytics, and staff dispatching in large-scale sporting venues." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- ─── PRELOADER ─── -->
+  <div id="preloader">
+    <div class="preloader-ring"></div>
+    <div class="preloader-ring preloader-ring--delay"></div>
+    <svg class="preloader-logo" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="url(#pl-grad)" stroke-width="2" fill="none"/>
+      <path d="M24 14l-10 6v12l10 6 10-6V20L24 14z" fill="url(#pl-grad)" opacity="0.25"/>
+      <circle cx="24" cy="24" r="4" fill="url(#pl-grad)"/>
+      <defs><linearGradient id="pl-grad" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+    </svg>
+    <p class="preloader-text">Initializing Edge Network…</p>
+  </div>
+
+  <!-- ─── APP SHELL ─── -->
+  <div id="app" class="app hidden">
+
+    <!-- ─── SIDEBAR ─── -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-icon" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="url(#brand-grad)" stroke-width="2.5" fill="none"/>
+          <path d="M24 14l-10 6v12l10 6 10-6V20L24 14z" fill="url(#brand-grad)" opacity="0.2"/>
+          <circle cx="24" cy="24" r="4" fill="url(#brand-grad)"/>
+          <defs><linearGradient id="brand-grad" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        </svg>
+        <div>
+          <h1 class="brand-name">VenueSync</h1>
+          <span class="brand-tag">Spatial Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-page="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-page="venue-map" id="nav-venue-map">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+          <span>Venue Map</span>
+        </button>
+        <button class="nav-btn" data-page="analytics" id="nav-analytics">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-btn" data-page="dispatch" id="nav-dispatch">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <span>Staff Dispatch</span>
+        </button>
+        <button class="nav-btn" data-page="edge-nodes" id="nav-edge-nodes">
+          <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          <span>Edge Nodes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="edge-status">
+          <span class="status-dot pulse"></span>
+          <span class="status-label">Edge Network Online</span>
+        </div>
+        <div class="sidebar-meta">
+          <span>JetPack 6.x</span>
+          <span>ROS2 Humble</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main id="main-content" class="main-content">
+
+      <!-- ─── TOP BAR ─── -->
+      <header id="topbar" class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span id="page-title" class="page-title">Dashboard</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-venue">MetLife Stadium</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-clock" id="live-clock"></div>
+          <div class="topbar-pill" id="occupancy-pill">
+            <span class="pill-dot"></span>
+            <span id="total-occupancy">42,318</span>
+            <span class="pill-label">Occupants</span>
+          </div>
+          <div style="position:relative;">
+            <button class="topbar-icon-btn" id="alerts-btn" aria-label="Alerts">
+              <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+              <span class="alert-badge" id="alert-badge">3</span>
+            </button>
+            <div class="header-dropdown" id="alerts-dropdown">
+              <div class="dropdown-header">System Notifications</div>
+              <div class="dropdown-item"><strong>SysAdmin:</strong> Edge Node TE960M-008 (Parking Level B) is OFFLINE.</div>
+              <div class="dropdown-item"><strong>Phase 4:</strong> Live telemetry passing with P_drop = 0.004%.</div>
+              <div class="dropdown-item"><strong>Crowd Control:</strong> Recommend diversion at West Concourse.</div>
+            </div>
+          </div>
+          <div style="position:relative;">
+            <div class="topbar-avatar" id="avatar-btn">
+              <span>OC</span>
+            </div>
+            <div class="header-dropdown" id="profile-dropdown">
+              <div class="dropdown-header">Operations Center</div>
+              <div class="dropdown-item">Profile & Settings</div>
+              <div class="dropdown-item" id="btn-view-audit">View Audit Logs</div>
+              <div class="dropdown-separator"></div>
+              <div class="dropdown-item" style="color: #ef4444;">Sign Out</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══════════════ PAGE: DASHBOARD ═══════════════ -->
+      <section id="page-dashboard" class="page active">
+
+
+        <!-- Protocol Management -->
+        <div class="protocol-bar card" style="display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="protocol-header">Operation Protocols</div>
+            <div class="protocol-actions">
+              <button class="btn btn--protocol btn--entry active" id="proto-entry">✅ Normal Entry</button>
+              <button class="btn btn--protocol btn--exit" id="proto-exit">🚪 Exit Protocol</button>
+              <button class="btn btn--protocol btn--emergency" id="proto-emergency">🚨 Emergency Mode</button>
+            </div>
+          </div>
+          <div id="protocol-sop-container" style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.85rem; color: var(--text-secondary); display: none;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+              <div><strong style="color:var(--text-primary);">🚧 Hardware Config:</strong> <span id="sop-gate"></span></div>
+              <div><strong style="color:var(--text-primary);">🧠 AI Routing Rules:</strong> <span id="sop-ai"></span></div>
+              <div><strong style="color:var(--text-primary);">🛡️ Personnel Scaling:</strong> <span id="sop-staff"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-card" id="kpi-crowd">
+            <div class="kpi-icon kpi-icon--crowd">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-value" id="kpi-crowd-val">42,318</span>
+              <span class="kpi-label">Total Crowd</span>
+              <span class="kpi-delta positive">+2.4% vs avg</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-crowd"></div>
+          </div>
+          <div class="kpi-card" id="kpi-wait">
+            <div class="kpi-icon kpi-icon--wait">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-value" id="kpi-wait-val">4.2<small>min</small></span>
+              <span class="kpi-label">Avg Wait Time</span>
+              <span class="kpi-delta negative">+0.8 min</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-wait"></div>
+          </div>
+          <div class="kpi-card" id="kpi-throughput">
+            <div class="kpi-icon kpi-icon--throughput">
+              <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-value" id="kpi-throughput-val">1,247<small>/min</small></span>
+              <span class="kpi-label">Gate Throughput</span>
+              <span class="kpi-delta positive">+12.1%</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-throughput"></div>
+          </div>
+          <div class="kpi-card" id="kpi-sensors">
+            <div class="kpi-icon kpi-icon--sensors">
+              <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+            </div>
+            <div class="kpi-body">
+              <span class="kpi-value" id="kpi-sensors-val">96<small>%</small></span>
+              <span class="kpi-label">Sensor Uptime</span>
+              <span class="kpi-delta positive">All Nominal</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-sensors"></div>
+          </div>
+        </div>
+
+        <!-- Row 1: Live Crowd Density + Smart Suggestions (side by side) -->
+        <div class="dashboard-row-top">
+          <div class="card card--map" id="card-minimap">
+            <div class="card-header">
+              <h2>Live Crowd Density</h2>
+              <div class="card-actions">
+                <span class="legend-dot legend-dot--low"></span><span class="legend-label">Low</span>
+                <span class="legend-dot legend-dot--med"></span><span class="legend-label">Medium</span>
+                <span class="legend-dot legend-dot--high"></span><span class="legend-label">High</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="venue-minimap" width="400" height="300" style="max-width:100%;"></canvas>
+            </div>
+          </div>
+          <div class="card card--suggestions" id="card-suggestions">
+            <div class="card-header">
+              <h2>⚡ Smart Dispatch Suggestions</h2>
+              <span class="badge badge--live">AI</span>
+            </div>
+            <div class="card-body">
+              <div id="suggestions-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid: Remaining Dashboard Cards -->
+        <div class="dashboard-grid">
+
+          <!-- Row 2: Crowd Flow + Staff Deployment -->
+          <div class="card card--chart" id="card-crowd-flow">
+            <div class="card-header">
+              <h2>Crowd Flow — Last 60 min</h2>
+              <div class="card-actions">
+                <button class="chip active" data-range="60">1H</button>
+                <button class="chip" data-range="180">3H</button>
+                <button class="chip" data-range="360">6H</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="chart-crowd-flow" height="220"></canvas>
+            </div>
+          </div>
+
+          <div class="card card--staff" id="card-staff-snap">
+            <div class="card-header">
+              <h2>Staff Deployment</h2>
+              <span class="card-subtitle">Current shift overview</span>
+            </div>
+            <div class="card-body">
+              <div class="staff-donut-wrap">
+                <canvas id="chart-staff-donut" width="180" height="180"></canvas>
+                <div class="donut-center">
+                  <span class="donut-val" id="staff-total">128</span>
+                  <span class="donut-label">Active</span>
+                </div>
+              </div>
+              <div class="staff-legend" id="staff-legend"></div>
+            </div>
+          </div>
+
+          <!-- Row 3: Amenities + Prediction + Alerts -->
+          <div class="card card--amenities" id="card-amenities">
+            <div class="card-header">
+              <h2>Amenity Wait Times</h2>
+              <span class="card-subtitle">Real-time queue estimates</span>
+            </div>
+            <div class="card-body">
+              <div class="amenity-list" id="amenity-list"></div>
+            </div>
+          </div>
+
+          <div class="card card--prediction" id="card-prediction">
+            <div class="card-header">
+              <h2>Surge Prediction — PCA Model</h2>
+              <span class="badge badge--live">LIVE</span>
+            </div>
+            <div class="card-body">
+              <canvas id="chart-pca" height="220"></canvas>
+              <div class="prediction-meta" id="prediction-meta"></div>
+            </div>
+          </div>
+
+          <div class="card card--alerts" id="card-alerts">
+            <div class="card-header">
+              <h2>Active Alerts</h2>
+              <span class="badge badge--count" id="alert-count-badge">3</span>
+            </div>
+            <div class="card-body">
+              <ul class="alert-feed" id="alert-feed"></ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════ PAGE: VENUE MAP ═══════════════ -->
+      <section id="page-venue-map" class="page">
+        <div class="card card--fullmap">
+          <div class="card-header">
+            <h2>Interactive Venue Map</h2>
+            <div class="card-actions">
+              <button class="chip active" data-layer="density" id="layer-density">Density</button>
+              <button class="chip" data-layer="flow" id="layer-flow">Flow</button>
+              <button class="chip" data-layer="sensors" id="layer-sensors">Sensors</button>
+            </div>
+          </div>
+          <div class="card-body fullmap-body">
+            <canvas id="venue-fullmap" width="1200" height="700"></canvas>
+            <div class="map-tooltip hidden" id="map-tooltip"></div>
+          </div>
+          <div class="map-controls">
+            <button class="map-ctrl-btn" id="map-zoom-in" aria-label="Zoom in">+</button>
+            <button class="map-ctrl-btn" id="map-zoom-out" aria-label="Zoom out">−</button>
+            <button class="map-ctrl-btn" id="map-reset" aria-label="Reset view">⟲</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ PAGE: ANALYTICS ═══════════════ -->
+      <section id="page-analytics" class="page">
+        <!-- Zone Selector Bar -->
+        <div class="analytics-zone-bar">
+          <span class="zone-bar-label">Select Zone:</span>
+          <div class="zone-chips" id="analytics-zone-chips">
+            <button class="chip active" data-zone="all">All Zones</button>
+            <button class="chip" data-zone="north-gate">North Gate</button>
+            <button class="chip" data-zone="south-gate">South Gate</button>
+            <button class="chip" data-zone="east-concourse">East Concourse</button>
+            <button class="chip" data-zone="west-concourse">West Concourse</button>
+            <button class="chip" data-zone="section-100">Section 100-120</button>
+            <button class="chip" data-zone="section-200">Section 200-220</button>
+            <button class="chip" data-zone="vip-lounge">VIP Lounge</button>
+          </div>
+        </div>
+        <div class="analytics-grid">
+          <div class="card card--wide">
+            <div class="card-header">
+              <h2 id="analytics-chart-title">Telemetry — Crowd Density by Zone</h2>
+              <div class="card-actions">
+                <select class="select-styled" id="pca-dataset-select">
+                  <option value="crowd">Crowd Telemetry</option>
+                  <option value="thermal">Thermal Sensors</option>
+                  <option value="lidar">LiDAR Point Cloud</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="chart-pca-full" height="300"></canvas>
+              <div class="zone-info-strip" id="zone-info-strip"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Variance Explained</h2></div>
+            <div class="card-body">
+              <canvas id="chart-variance" height="250"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Correlation Heatmap</h2></div>
+            <div class="card-body">
+              <canvas id="chart-heatmap" height="250"></canvas>
+            </div>
+          </div>
+          <div class="card card--wide">
+            <div class="card-header">
+              <h2>Historical Volume by Zone</h2>
+              <div class="card-actions">
+                <button class="chip active" data-hist="7d">7D</button>
+                <button class="chip" data-hist="30d">30D</button>
+                <button class="chip" data-hist="90d">90D</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <canvas id="chart-historical" height="260"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ PAGE: STAFF DISPATCH ═══════════════ -->
+      <section id="page-dispatch" class="page">
+        <!-- Top row: Suggestions + Zone crowd overview -->
+        <div class="dispatch-top-row">
+          <div class="card card--crowd-hotspot">
+            <div class="card-header">
+              <h2>🔥 Crowd Hotspots — Staff Needed</h2>
+              <span class="badge badge--live">LIVE</span>
+            </div>
+            <div class="card-body">
+              <div id="crowd-hotspot-list"></div>
+            </div>
+          </div>
+          <div class="card card--manpower-summary">
+            <div class="card-header">
+              <h2>📊 Manpower Allocation</h2>
+              <span class="card-subtitle">Current deployment by zone</span>
+            </div>
+            <div class="card-body">
+              <div id="manpower-zone-grid"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Dispatch Table + Map -->
+        <div class="dispatch-layout">
+          <div class="card card--dispatch-queue">
+            <div class="card-header">
+              <h2>Dispatch Queue</h2>
+              <button class="btn btn--primary btn--sm" id="btn-new-dispatch">+ New Dispatch</button>
+            </div>
+            <div class="card-body">
+              <table class="dispatch-table" id="dispatch-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Zone</th>
+                    <th>Staff Type</th>
+                    <th>Count</th>
+                    <th>Priority</th>
+                    <th>ETA</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dispatch-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card card--dispatch-map">
+            <div class="card-header"><h2>Staff Locations</h2></div>
+            <div class="card-body">
+              <canvas id="dispatch-map-canvas" width="500" height="420"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════ PAGE: EDGE NODES ═══════════════ -->
+      <section id="page-edge-nodes" class="page">
+        <div class="edge-grid" id="edge-grid"></div>
+      </section>
+
+
+
+    </main>
+  </div>
+
+  <!-- ─── NEW DISPATCH MODAL ─── -->
+  <div class="modal-overlay hidden" id="modal-dispatch">
+    <div class="modal modal--wide">
+      <div class="modal-header">
+        <h2>Deploy Staff to Zone</h2>
+        <button class="modal-close" id="modal-dispatch-close" aria-label="Close">&times;</button>
+      </div>
+      <form class="modal-body" id="dispatch-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dispatch-zone">Target Zone</label>
+            <select id="dispatch-zone" class="select-styled" required>
+              <option value="">Select zone…</option>
+              <option value="North Gate">North Gate</option>
+              <option value="South Gate">South Gate</option>
+              <option value="East Concourse">East Concourse</option>
+              <option value="West Concourse">West Concourse</option>
+              <option value="Section 100-120">Section 100-120</option>
+              <option value="Section 200-220">Section 200-220</option>
+              <option value="VIP Lounge">VIP Lounge</option>
+              <option value="Parking Level B">Parking Level B</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dispatch-priority">Priority</label>
+            <select id="dispatch-priority" class="select-styled" required>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section-label">Manpower Allocation</div>
+        <div class="manpower-grid">
+          <div class="manpower-input">
+            <label>🛡️ Security</label>
+            <div class="stepper"><button type="button" class="stepper-btn" data-staff="security" data-dir="-1">−</button><input type="number" id="staff-security" value="0" min="0" max="50" class="stepper-val"/><button type="button" class="stepper-btn" data-staff="security" data-dir="1">+</button></div>
+          </div>
+          <div class="manpower-input">
+            <label>🏥 Medical</label>
+            <div class="stepper"><button type="button" class="stepper-btn" data-staff="medical" data-dir="-1">−</button><input type="number" id="staff-medical" value="0" min="0" max="50" class="stepper-val"/><button type="button" class="stepper-btn" data-staff="medical" data-dir="1">+</button></div>
+          </div>
+          <div class="manpower-input">
+            <label>👥 Crowd Control</label>
+            <div class="stepper"><button type="button" class="stepper-btn" data-staff="crowd" data-dir="-1">−</button><input type="number" id="staff-crowd" value="0" min="0" max="50" class="stepper-val"/><button type="button" class="stepper-btn" data-staff="crowd" data-dir="1">+</button></div>
+          </div>
+          <div class="manpower-input">
+            <label>🔧 Maintenance</label>
+            <div class="stepper"><button type="button" class="stepper-btn" data-staff="maintenance" data-dir="-1">−</button><input type="number" id="staff-maintenance" value="0" min="0" max="50" class="stepper-val"/><button type="button" class="stepper-btn" data-staff="maintenance" data-dir="1">+</button></div>
+          </div>
+          <div class="manpower-input">
+            <label>🧹 Cleaning</label>
+            <div class="stepper"><button type="button" class="stepper-btn" data-staff="cleaning" data-dir="-1">−</button><input type="number" id="staff-cleaning" value="0" min="0" max="50" class="stepper-val"/><button type="button" class="stepper-btn" data-staff="cleaning" data-dir="1">+</button></div>
+          </div>
+        </div>
+        <div class="dispatch-total-bar" id="dispatch-total-bar">Total staff to deploy: <strong>0</strong></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="dispatch-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary">🚀 Deploy Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── AUDIT LOGS MODAL ─── -->
+  <div class="modal-overlay hidden" id="modal-audit">
+    <div class="modal modal--wide">
+      <div class="modal-header">
+        <h2>Analytics & Audit Logs</h2>
+        <button class="modal-close" id="modal-audit-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height:60vh;overflow-y:auto;padding:0;">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Zone</th>
+              <th>Crowd Size</th>
+              <th>Staff IDs Dispatched</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="audit-table-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
